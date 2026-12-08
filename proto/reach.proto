@@ -360,12 +360,19 @@ message ParamExKey {
     string name             = 2;  ///< the name of the enum/bit/state
 }
 
+message ParamExInfo {
+    uint32              id = 1;
+    ParameterDataType   data_type = 2;
+    repeated ParamExKey keys = 3;
+}
+
 /// Describes enum, bitfield, and boolean labels
 message ParamExInfoResponse {
     reserved 1; // deleted associated_pid;
-    ParameterDataType   data_type      = 2;   ///< The type of data being described.
-    repeated ParamExKey keys           = 3;   ///< Each key associates a string with a number
-    uint32              pei_id         = 4;   ///< An ID by which this Parameter Extended Information is retrieved.
+    ParameterDataType    data_type = 2 [deprecated = true]; ///< The type of data being described.
+    repeated ParamExKey  keys = 3 [deprecated = true];      ///< Each key associates a string with a number
+    uint32               pei_id = 4 [deprecated = true];    ///< An ID by which this Parameter Extended Information is retrieved.
+    repeated ParamExInfo exInfos = 5;
 }
 
 /// A structure used to read one or more parameters
