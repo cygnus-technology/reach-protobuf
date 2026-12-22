@@ -202,8 +202,9 @@ message PingResponse {
 /// Required Device Information Service
 /// Reach sessions are opened with the device info request and response.  
 message DeviceInfoRequest {
-  optional string challenge_key  = 1;  ///< The request can include a challenge key to grant or deny access to parts of the system.
-  string client_protocol_version = 2;  ///< The client shares its version to enable backward compatibility.
+  optional string challenge_key     = 1;  ///< The request can include a challenge key to grant or deny access to parts of the system.
+  string client_protocol_version    = 2;  ///< The client shares its version to enable backward compatibility.
+  optional bool include_descendants = 3;  ///< If set to true, return info about this endpoint and all descendants
 }
 
 /// This message is returned in answer to the first "who are you" query from the client.
@@ -246,7 +247,8 @@ enum ServiceIds {
 /// The ParameterInfoRequest is used by the client to request detailed information
 /// about a set of parameters.
 message ParameterInfoRequest {
-  repeated uint32 parameter_ids = 2; ///< ID's to Fetch (Empty to Get All)
+  repeated uint32 parameter_ids     = 2;  ///< ID's to Fetch (Empty to Get All)
+  optional bool include_descendants = 3;  ///< If set to true, return info about this endpoint and all descendants
 }
 
 /// The response to ParameterInfoRequest
@@ -473,7 +475,9 @@ message ParameterValue {
 }
 
 /// The optional file service provides a method of efficiently transferring large blocks of data.
-message DiscoverFiles { }
+message DiscoverFiles {
+  optional bool include_descendants = 1;  ///< If set to true, return info about this endpoint and all descendants
+}
 
 /// The response to discover files
 message DiscoverFilesResponse {
@@ -544,7 +548,9 @@ message FileEraseResponse {
 }
 
 /// A request to list the streams supported by the device
-message DiscoverStreams {}
+message DiscoverStreams {
+  optional bool include_descendants = 1;  ///< If set to true, return info about this endpoint and all descendants
+}
 
 /// The response to DiscoverStreams
 message DiscoverStreamsResponse {
@@ -585,7 +591,9 @@ message StreamData {
 }
 
 /// The (optional) Command Service allows actions to be triggered from the Reach UI.
-message DiscoverCommands {}                    ///< Request a list of supported commands.
+message DiscoverCommands {
+  optional bool include_descendants = 1;  ///< If set to true, return info about this endpoint and all descendants
+}                    ///< Request a list of supported commands.
 
 /// Response to a DiscoverCommands request.
 message DiscoverCommandsResponse {
@@ -659,7 +667,9 @@ message ConnectionDescription {
 }
 
 /// A request to provide a list access points
-message DiscoverWiFi { }
+message DiscoverWiFi {
+  optional bool include_descendants = 1;  ///< If set to true, return info about this endpoint and all descendants
+}
 
 /// response to DiscoverWiFi
 message DiscoverWiFiResponse {
