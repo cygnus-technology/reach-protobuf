@@ -133,11 +133,12 @@ enum ReachMessageTypes {
 /// This is the "classic" Reach service routing message header.  
 /// It is now deprecated in favor of the AhsokaMessageHeader.
 message ReachMessageHeader {
-  uint32 message_type         = 1;  ///< This ID defines the Type of Message being carried in the Envelope / Header
-  uint32 endpoint_id          = 2;  ///< Routing for endpoints other than zero.
-  uint32 client_id            = 3;  ///< To support multiple clients
-  uint32 remaining_objects    = 4;  ///< Zero when transaction is complete
-  uint32 transaction_id       = 5;  ///< An ID for a series of messages
+  uint32 message_type            = 1;  ///< This ID defines the Type of Message being carried in the Envelope / Header
+  uint32 endpoint_id             = 2;  ///< Routing for endpoints other than zero.
+  uint32 client_id               = 3;  ///< To support multiple clients
+  uint32 remaining_messages      = 4;  ///< Zero when transaction is complete
+  uint32 transaction_id          = 5;  ///< An ID for a series of messages
+  optional uint32 total_messages = 6;  ///< The total number of messages to be sent with this transaction ID
 }
 
 /// A reach packet includes a header and a payload.
